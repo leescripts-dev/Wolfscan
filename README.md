@@ -1,49 +1,132 @@
+<div align="center">
+
+```text
+██╗    ██╗ ██████╗ ██╗     ███████╗███████╗ ██████╗ █████╗ ███╗   ██╗
+██║    ██║██╔═══██╗██║     ██╔════╝██╔════╝██╔════╝██╔══██╗████╗  ██║
+██║ █╗ ██║██║   ██║██║     █████╗  ███████╗██║     ███████║██╔██╗ ██║
+██║███╗██║██║   ██║██║     ██╔══╝  ╚════██║██║     ██╔══██║██║╚██╗██║
+╚███╔███╔╝╚██████╔╝███████╗██║     ███████║╚██████╗██║  ██║██║ ╚████║
+ ╚══╝╚══╝  ╚═════╝ ╚══════╝╚═╝     ╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═══╝
+```
+
 # 🐺 WolfScan
 
-> A fast Python-based network scanner that combines Nmap service detection with CVE correlation using the Vulners API.
+### Fast Network Scanner with CVE Correlation
 
-![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
-![Status](https://img.shields.io/badge/Status-v1.0.0-success.svg)
+Resolve • Scan • Correlate • Report
+
+![Python](https://img.shields.io/badge/Python-3.9+-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Version](https://img.shields.io/badge/Version-v1.0.0-success)
+![Platform](https://img.shields.io/badge/Platform-Linux-lightgrey)
+
+</div>
 
 ---
 
 ## Overview
 
-WolfScan is a command-line tool that automates reconnaissance by:
+WolfScan is a lightweight command-line network scanner built in Python that combines **Nmap service detection** with **real-time CVE correlation**.
 
-- Resolving a domain name to an IP address
-- Scanning open ports using Nmap
-- Detecting running services and software versions
-- Looking up known CVEs using the Vulners API
-- Displaying results in clean Rich terminal tables
+Given a target, WolfScan:
 
-Built as a learning project for Python, networking, APIs, and cybersecurity automation.
+- Resolves the domain to an IP address
+- Scans for open ports
+- Detects running services and software versions
+- Queries the Vulners API for known vulnerabilities
+- Displays everything in a clean Rich-powered terminal interface
+
+The project was built as a learning exercise in networking, Python, APIs, and cybersecurity automation.
 
 ---
 
-## Features
+# Demo
 
-- Domain → IP resolution
-- Nmap service & version detection
-- CVE correlation using Vulners
+> Replace this GIF after recording one.
+
+<p align="center">
+<img src="screenshots/wolf_demo.gif" width="900">
+</p>
+
+---
+
+# Screenshots
+
+## Startup Banner
+
+<p align="center">
+<img src="screenshots/banner.png" width="900">
+</p>
+
+---
+
+## Service Detection
+
+<p align="center">
+<img src="screenshots/services.png" width="900">
+</p>
+
+---
+
+## CVE Correlation
+
+<p align="center">
+<img src="screenshots/cves.png" width="900">
+</p>
+
+---
+
+# Features
+
+- Resolve domains to IP addresses
+- Fast Nmap service and version detection
+- CVE lookup using the Vulners API
 - Rich terminal UI
 - Progress indicators
-- CLI arguments
 - Custom port scanning
 - Optional CVE lookup
-- Modular codebase
+- Modular architecture
+- Easy CLI interface
 
 ---
 
-## Project Structure
+# How It Works
+
+```text
+           User
+             │
+             ▼
+      wolfscan target
+             │
+             ▼
+      Resolve Domain
+             │
+             ▼
+        Run Nmap Scan
+             │
+             ▼
+    Detect Services & Versions
+             │
+             ▼
+     Query Vulners API
+             │
+             ▼
+      Extract CVEs
+             │
+             ▼
+      Display Results
+```
+
+---
+
+# Project Structure
 
 ```
-wolfscan/
+WolfScan/
 │
 ├── wolfscan.py          # Main application
 ├── banner.py            # Startup banner
-├── resolver.py          # Domain resolution
+├── resolver.py          # Domain → IP resolution
 ├── scanner.py           # Nmap wrapper
 ├── cve_lookup.py        # Vulners API integration
 │
@@ -52,34 +135,42 @@ wolfscan/
 ├── README.md
 ├── LICENSE
 ├── .env.example
-└── .gitignore
+└── screenshots/
 ```
 
 ---
 
-## Installation
+# Installation
 
-### Clone the repository
+## Clone the repository
 
 ```bash
 git clone https://github.com/leescripts-dev/WolfScan.git
+
 cd WolfScan
 ```
 
-### Create a virtual environment
+---
+
+## Create a virtual environment
 
 ```bash
 python3 -m venv venv
+
 source venv/bin/activate
 ```
 
-### Install dependencies
+---
+
+## Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Install WolfScan
+---
+
+## Install WolfScan
 
 ```bash
 pip install -e .
@@ -87,12 +178,12 @@ pip install -e .
 
 ---
 
-## Requirements
+# Requirements
 
 - Python 3.9+
-- Nmap installed on your system
+- Nmap installed
 
-### Ubuntu/Debian
+### Ubuntu
 
 ```bash
 sudo apt install nmap
@@ -106,7 +197,7 @@ brew install nmap
 
 ---
 
-## Configuration
+# Configuration
 
 Create a `.env` file.
 
@@ -114,39 +205,47 @@ Create a `.env` file.
 VULNERS_API_KEY=your_api_key_here
 ```
 
-You can obtain a free API key from:
+Get a free API key from
 
 https://vulners.com/
 
 ---
 
-## Usage
+# Usage
 
-### Basic Scan
+## Basic Scan
 
 ```bash
 wolfscan scanme.nmap.org
 ```
 
-### Scan specific ports
+---
+
+## Scan Specific Ports
 
 ```bash
 wolfscan scanme.nmap.org -p 22,80,443
 ```
 
-### Disable CVE lookup
+---
+
+## Disable CVE Lookup
 
 ```bash
 wolfscan scanme.nmap.org --no-cve
 ```
 
-### Version
+---
+
+## Show Version
 
 ```bash
 wolfscan --version
 ```
 
-### Help
+---
+
+## Help
 
 ```bash
 wolfscan -h
@@ -154,33 +253,12 @@ wolfscan -h
 
 ---
 
-## Example Workflow
+# Example Output
 
-```
-Target
-   │
-   ▼
-Resolve Domain
-   │
-   ▼
-Run Nmap Scan
-   │
-   ▼
-Detect Services
-   │
-   ▼
-Lookup CVEs
-   │
-   ▼
-Display Results
-```
-
----
-
-## Example Output
-
-```
+```text
 ✓ Target resolved: 45.33.32.156
+
+Scanning...
 
 ┌──────┬────────┬─────────┬────────────┬───────────┐
 │ Port │ State  │ Service │ Product    │ Version   │
@@ -189,14 +267,15 @@ Display Results
 │ 80   │ open   │ http    │ Apache     │ 2.4.7     │
 └──────┴────────┴─────────┴────────────┴───────────┘
 
-Detected CVEs:
-• CVE-XXXX-XXXX
-• CVE-YYYY-YYYY
+Detected CVEs
+
+• CVE-2016-1908
+• CVE-2016-3115
 ```
 
 ---
 
-## Tech Stack
+# Technologies Used
 
 - Python
 - Nmap
@@ -208,38 +287,60 @@ Detected CVEs:
 
 ---
 
-## Roadmap
+# Roadmap
 
-- JSON export
-- HTML/PDF reports
-- CPE-based vulnerability matching
-- UDP scanning
-- Threaded scanning
-- Banner grabbing
-- OS detection
-- Shodan integration
-
----
-
-## Disclaimer
-
-This project is intended **only for educational purposes and authorized security testing**.
-
-Do **not** scan systems without explicit permission.
-
-The author is not responsible for any misuse of this software.
+- JSON Export
+- HTML Reports
+- PDF Reports
+- Threaded Scanning
+- Banner Grabbing
+- UDP Scanning
+- OS Detection
+- CPE-based Vulnerability Matching
+- Shodan Integration
+- CVSS-based Risk Summary
 
 ---
 
-## License
+# Disclaimer
+
+This tool is intended **only for educational purposes and authorized security testing**.
+
+Do **not** scan systems or networks without explicit permission from the owner.
+
+The author assumes no responsibility for misuse or damage caused by this software.
+
+---
+
+# Contributing
+
+Contributions are welcome.
+
+If you have ideas for improvements or find a bug:
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Open a Pull Request
+
+---
+
+# License
 
 This project is licensed under the MIT License.
 
+See the `LICENSE` file for details.
+
 ---
 
-## Author
+<div align="center">
+
+### Built with ❤️ using Python
 
 **Lee**
 
 GitHub: https://github.com/leescripts-dev
 
+Follow **@buildingwithlee** for more Python, networking, and cybersecurity projects.
+
+</div>
