@@ -243,4 +243,3 @@ This project is licensed under the MIT License.
 
 GitHub: https://github.com/leescripts-dev
 
-Follow the project for more Python and cybersecurity tools.
