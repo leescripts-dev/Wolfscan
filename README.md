@@ -42,7 +42,7 @@ The project was built as a learning exercise in networking, Python, APIs, and cy
 
 # Demo
 
-> Replace this GIF after recording one.
+
 
 <p align="center">
 <img src="screenshots/wolf_demo.gif" width="900">
@@ -341,6 +341,5 @@ See the `LICENSE` file for details.
 
 GitHub: https://github.com/leescripts-dev
 
-Follow **@buildingwithlee** for more Python, networking, and cybersecurity projects.
 
 </div>
