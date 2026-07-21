@@ -1,13 +1,13 @@
 <div align="center">
 
-```text
+<pre>
 ██╗    ██╗ ██████╗ ██╗     ███████╗███████╗ ██████╗ █████╗ ███╗   ██╗
 ██║    ██║██╔═══██╗██║     ██╔════╝██╔════╝██╔════╝██╔══██╗████╗  ██║
 ██║ █╗ ██║██║   ██║██║     █████╗  ███████╗██║     ███████║██╔██╗ ██║
 ██║███╗██║██║   ██║██║     ██╔══╝  ╚════██║██║     ██╔══██║██║╚██╗██║
 ╚███╔███╔╝╚██████╔╝███████╗██║     ███████║╚██████╗██║  ██║██║ ╚████║
  ╚══╝╚══╝  ╚═════╝ ╚══════╝╚═╝     ╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═══╝
-```
+</pre>
 
 # 🐺 WolfScan
 
@@ -15,10 +15,12 @@
 
 Resolve • Scan • Correlate • Report
 
-![Python](https://img.shields.io/badge/Python-3.9+-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Version](https://img.shields.io/badge/Version-v1.0.0-success)
-![Platform](https://img.shields.io/badge/Platform-Linux-lightgrey)
+<p>
+  <img src="https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/Version-v1.0.0-success">
+  <img src="https://img.shields.io/badge/License-MIT-green">
+  <img src="https://img.shields.io/badge/Platform-Linux-lightgrey">
+</p>
 
 </div>
 
@@ -37,8 +39,6 @@ Given a target, WolfScan:
 - Displays everything in a clean Rich-powered terminal interface
 
 The project was built as a learning exercise in networking, Python, APIs, and cybersecurity automation.
-
----
 
 # Demo
 
